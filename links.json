@@ -59,6 +59,14 @@
       "year": "2026"
     },
     {
+      "slug": "carscan",
+      "label": "Car Scan",
+      "url": "https://carscan.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
+      "desc": "Point your phone at a car like you're in GTA: it outlines the car, guesses what it is and estimates what it's worth. All on your phone.",
+      "tag": "Side project",
+      "year": "2026"
+    },
+    {
       "slug": "scan",
       "label": "Vision Scan",
       "url": "https://scan.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
