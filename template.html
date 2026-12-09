@@ -52,7 +52,9 @@ svg{display:block}
 
 /* header */
 .who{display:flex;align-items:center;gap:16px;margin-bottom:22px}
-.who .mark{width:52px;height:52px;flex:none;border-radius:12px}
+.who .face{position:relative;flex:none;width:64px;height:64px}
+.who .face img{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;background:var(--sunk)}
+.who .mark{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:8px;box-shadow:0 0 0 2.5px var(--bg)}
 .who .mark circle:last-child{transform-origin:32px 35px;animation:lamp 1s var(--spring) .3s both}
 @keyframes lamp{from{transform:scale(0)}}
 h1{margin:0;color:var(--ink);font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
@@ -95,8 +97,9 @@ h1{margin:0;color:var(--ink);font-size:21px;font-weight:600;line-height:1.2;lett
 @media (prefers-color-scheme:dark){.who .mark rect{stroke:#2c2c30;stroke-width:2}.stage,.board{box-shadow:inset 0 0 0 1px #232326}}
 @media (max-width:360px){.ticker{font-size:11px}}
 section{margin-top:56px}
-@media (max-width:480px){section,.stage{margin-top:44px}.proj{grid-template-columns:34px 1fr 16px;gap:12px}.proj .yr{display:none}}
+@media (max-width:480px){section,.stage{margin-top:44px}.proj{gap:12px}}
 h2{margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.01em}
+h2 .h2n{font-weight:400;opacity:.8}
 .list{border:1px solid var(--line);background:var(--surface);border-radius:12px}
 .list>li:first-child>a{border-radius:11px 11px 0 0}.list>li:last-child>a{border-radius:0 0 11px 11px}.list>li:only-child>a{border-radius:11px}
 .proj.pop{z-index:2}
@@ -113,14 +116,14 @@ h2{margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:500;letter-spac
 @media (max-width:340px){.link{grid-template-columns:20px 1fr 16px}}
 
 /* projects */
-.proj{position:relative;display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:start;padding:16px;text-decoration:none;transition:background .2s}
+.proj{position:relative;display:grid;grid-template-columns:34px 1fr 16px;gap:14px;align-items:start;padding:16px;text-decoration:none;transition:background .2s}
 @media (hover:hover){.proj:hover{background:var(--sunk)}}
 .proj b{color:var(--ink);font-weight:500;font-size:15px}
 .proj .pill{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;line-height:20px;vertical-align:1px;white-space:nowrap}
 .proj p{margin:2px 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.6}
 .proj .yr{color:var(--muted);font:13px/26px var(--mono)}
-.proj>.arr{display:none;margin-top:6px}
-@media (max-width:480px){.proj>.arr{display:block}}
+.proj>.arr{margin-top:6px}
+@media (hover:hover){.proj:hover>.arr{transform:translate(2px,-2px);color:var(--ink)}}
 .proj b{line-height:26px}
 .slot{margin-top:-4px}
 .slot{position:relative;width:34px;height:34px}
@@ -148,6 +151,19 @@ h2{margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:500;letter-spac
 .swmark rect{fill:var(--st-bg)}.swmark .j1{fill:var(--lamp)}.swmark .j2{fill:none;stroke:var(--st-ink);stroke-width:2}
 .swmark path{fill:none;stroke:var(--lamp);stroke-width:2.4;stroke-linecap:round}
 .evmark{width:34px;height:34px;border-radius:9px}.evmark rect{fill:var(--st-bg)}
+.proj .pill.new{border-color:transparent;background:var(--lamp);color:#1a1205;font-weight:500}
+.proj .dom{display:block;margin-top:6px;color:var(--muted);font:12.5px/1.4 var(--mono);overflow-wrap:anywhere}
+.brickmark{width:34px;height:34px;border-radius:9px}.brickmark>rect:first-child{fill:var(--st-bg)}.brickmark .ph{fill:none;stroke:#5a5a60;stroke-width:1.4}.brickmark .k{fill:#3c3c40;transition:fill .25s}.brickmark .k1{fill:var(--lamp)}.proj:hover .brickmark .k{fill:var(--lamp)}.proj:hover .brickmark .k3,.proj:hover .brickmark .k5{fill:#3c3c40}
+.carmark{width:34px;height:34px;border-radius:9px}.carmark>rect{fill:var(--st-bg)}.carmark .br{fill:none;stroke:var(--lamp);stroke-width:1.8;stroke-linecap:round;transition:transform .35s var(--spring);transform-origin:16px 16px}.carmark .car{fill:#5a5a60}.carmark .w{fill:var(--st-ink)}.proj.pop .carmark .br{transform:scale(.86)}
+.carboard .road{stroke:var(--st-line);stroke-width:1.5}.carboard .body{fill:var(--st-jack)}.carboard .wh{fill:var(--st-bg);stroke:#5a5a60;stroke-width:2}
+.carboard .lock{fill:none;stroke:var(--lamp);stroke-width:2;stroke-linecap:round;opacity:0}
+.carboard .sweep{stroke:var(--lamp);stroke-width:1.5;opacity:0}
+.proj.pop .carboard .lock{animation:lock 3s infinite}.proj.pop .carboard .sweep{animation:sweep 3s infinite}.proj.pop .carboard .body{animation:hit 3s infinite}
+@keyframes lock{0%,10%{opacity:0;transform:scale(1.15)}25%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes sweep{0%,25%{opacity:0;transform:none}30%{opacity:.8}60%{opacity:.8;transform:translateX(134px)}65%,100%{opacity:0;transform:translateX(134px)}}
+@keyframes hit{0%,55%{fill:var(--st-jack)}65%,90%{fill:#6b5428}100%{fill:var(--st-jack)}}
+.carboard .lock{transform-origin:126px 43px;transform-box:view-box}
+@media (prefers-reduced-motion:reduce){.proj.pop .carboard .lock{animation:none;opacity:1}.proj.pop .carboard .sweep{animation:none}}
 .evmark .bolt{fill:none;stroke:var(--lamp);stroke-width:1.8;stroke-linejoin:round;transform-origin:16px 16px;transition:fill .35s,transform .45s var(--spring)}
 .proj.pop .evmark .bolt{fill:var(--lamp);transform:scale(1.12) rotate(-6deg)}
 .demo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
@@ -190,9 +206,9 @@ h2{margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:500;letter-spac
 <main class="col">
   <header class="intro">
     <div class="who in" style="--i:0">
-      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#111112"/><path d="M17 46V18l15 17 15-17v28" fill="none" stroke="#f4f4f5" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="46" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="47" cy="46" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="17" cy="18" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="47" cy="18" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="32" cy="35" r="6.2" fill="#ffb547"/></svg>
+      <span class="face"><picture><source type="image/webp" srcset="/img/mridul-240.webp 1x, /img/mridul-480.webp 2x"><img src="/img/mridul-240.jpg" srcset="/img/mridul-240.jpg 1x, /img/mridul-480.jpg 2x" width="64" height="64" alt="Mridul Sharma"></picture><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#111112"/><path d="M17 46V18l15 17 15-17v28" fill="none" stroke="#f4f4f5" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="46" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="47" cy="46" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="17" cy="18" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="47" cy="18" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="32" cy="35" r="6.2" fill="#ffb547"/></svg></span>
 
-      <div><h1>Mridul Sharma</h1><p class="sub"><span>Software engineer</span><span class="sep"> · </span><span>Founder of Gusset</span></p></div>
+      <div><h1>Mridul Sharma</h1><p class="sub"><span>@mridulmerges</span><span class="sep"> · </span><span>Founder of Gusset</span></p></div>
     </div>
     <p class="in" style="--i:1"><strong>{{tagline}}</strong> {{bio}}</p>
   </header>
@@ -229,15 +245,21 @@ h2{margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:500;letter-spac
 
   <section aria-labelledby="b-h">
     <h2 id="b-h" class="in" style="--i:4">Building</h2>
-    <ul class="list in" style="--i:4">{{projects}}
+    <ul class="list in" style="--i:4">{{building}}
     </ul>
   </section>
 
-  <section class="about in" style="--i:5" aria-labelledby="a-h">
+  <section aria-labelledby="p-h">
+    <h2 id="p-h" class="in" style="--i:5">Side projects <span class="h2n">· newest first, all live, all open source</span></h2>
+    <ul class="list in" style="--i:5">{{projects}}
+    </ul>
+  </section>
+
+  <section class="about in" style="--i:6" aria-labelledby="a-h">
     <h2 id="a-h">About</h2>
-    <p>I'm a problem solver at heart. I work with people, architect software, and use AI-assisted development to turn messy problems into clean, scalable systems, whether that's for one team or a whole company.</p>
-    <p>I also break down the tech you use every day: the architecture underneath, a few lines of pseudocode anyone can follow, and the trade-offs engineers make. Teaching is how I learn. It's not what you know, it's what you don't.</p>
-    <p>Right now I'm growing <a href="/go/gusset" data-slug="gusset">Gusset</a>, making new episodes, and shipping side projects along the way.</p>
+    <p>I start with the problem, not the tool. By day I'm a software engineer in New Brunswick, working with people to turn messy problems into software that holds up. On the side I run <a href="/go/gusset" data-slug="gusset">Gusset</a>, a work log for engineers in training.</p>
+    <p>On <a href="/go/tiktok" data-slug="tiktok">Bits &amp; Bytes</a> I explain the tech you use every day, like what really happens when you request a ride, send a message or load into an open world. The architecture underneath, a few lines of pseudocode anyone can follow, and the trade-offs engineers make.</p>
+    <p>When a question won't leave me alone, I build a small version, put it online above, and explain how it works. Teaching is how I learn. It's not what you know, it's what you don't.</p>
   </section>
 
   <footer class="foot">

@@ -6,9 +6,10 @@ export const LINKS = {
   "linkedin": "https://www.linkedin.com/in/mridulmerges",
   "github": "https://github.com/mridulsharma2002",
   "gusset": "https://gussetlog.ca/?utm_source=mridulmerges&utm_medium=site",
-  "switchboard": "https://switchboard.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
   "carscan": "https://carscan.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
+  "guestlist": "https://mridulmerges.ca/guestlist/?utm_source=mridulmerges&utm_medium=site",
   "scan": "https://scan.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
   "fly": "https://fly.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
+  "switchboard": "https://switchboard.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
   "evantage": "https://mridulmerges.ca/evantage"
 };

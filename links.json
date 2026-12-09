@@ -3,7 +3,7 @@
   "name": "Mridul Sharma",
   "handle": "@mridulmerges",
   "tagline": "Tech, explained simply.",
-  "bio": "I build software that helps people, then explain how it works. Passionate about teaching, learning, and using AI to work smarter.",
+  "bio": "I find real problems and solve them with whatever software does the job, then explain how it works in plain English. Learning in public, one build at a time.",
   "social": [
     {
       "slug": "tiktok",
@@ -48,48 +48,58 @@
       "url": "https://gussetlog.ca/?utm_source=mridulmerges&utm_medium=site",
       "desc": "Log one sentence a day and your engineering work-experience record builds itself, with an AI assistant along the way.",
       "tag": "Founder",
-      "year": "2026"
-    },
-    {
-      "slug": "switchboard",
-      "label": "Switchboard",
-      "url": "https://switchboard.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
-      "desc": "Routes each step of an AI task to the right model, and escalates when a cheaper one isn't enough.",
-      "tag": "Side project",
-      "year": "2026"
-    },
+      "domain": "gussetlog.ca"
+    }
+  ],
+  "signoff": "Plant a seed today, grow a better tomorrow.",
+  "projects": [
     {
       "slug": "carscan",
       "label": "Car Scan",
       "url": "https://carscan.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
       "desc": "Point your phone at a car like you're in GTA: it outlines the car, guesses what it is and estimates what it's worth. All on your phone.",
-      "tag": "Side project",
-      "year": "2026"
+      "domain": "carscan.mridulmerges.ca",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "guestlist",
+      "label": "Cracked Cool Math Games",
+      "url": "https://mridulmerges.ca/guestlist/?utm_source=mridulmerges&utm_medium=site",
+      "desc": "My school blocked Cool Math Games, so we found the cracked one. A short interactive story on why blocking leaks, and what works instead.",
+      "domain": "mridulmerges.ca/guestlist",
+      "added": "2026-12-04"
     },
     {
       "slug": "scan",
       "label": "Vision Scan",
       "url": "https://scan.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
       "desc": "How a Tesla sees with only cameras, rebuilt on a phone. Walk around a room and watch AI fill it with 3D blocks. More phones, more cameras.",
-      "tag": "Side project",
-      "year": "2026"
+      "domain": "scan.mridulmerges.ca",
+      "added": "2026-11-25"
     },
     {
       "slug": "fly",
       "label": "Fly Brain NPC",
       "url": "https://fly.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
       "desc": "A game character running on 867 neurons from a real fruit fly brain. Race it against a scripted NPC, or evolve a swarm.",
-      "tag": "Side project",
-      "year": "2026"
+      "domain": "fly.mridulmerges.ca",
+      "added": "2026-11-21"
+    },
+    {
+      "slug": "switchboard",
+      "label": "Switchboard",
+      "url": "https://switchboard.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
+      "desc": "Routes each step of an AI task to the right model, and escalates when a cheaper one isn't enough.",
+      "domain": "switchboard.mridulmerges.ca",
+      "added": "2026-11-15"
     },
     {
       "slug": "evantage",
       "label": "EVantage",
       "url": "https://mridulmerges.ca/evantage",
       "desc": "EV charging that prices itself by the grid: cheaper when it's clean and quiet, pricier at the peak. My capstone, presented at UNB.",
-      "tag": "Capstone",
-      "year": "2025"
+      "tag": "Capstone · 2025",
+      "domain": "mridulmerges.ca/evantage"
     }
-  ],
-  "signoff": "Plant a seed today, grow a better tomorrow."
+  ]
 }

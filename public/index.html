@@ -52,7 +52,9 @@ svg{display:block}
 
 /* header */
 .who{display:flex;align-items:center;gap:16px;margin-bottom:22px}
-.who .mark{width:52px;height:52px;flex:none;border-radius:12px}
+.who .face{position:relative;flex:none;width:64px;height:64px}
+.who .face img{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;background:var(--sunk)}
+.who .mark{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:8px;box-shadow:0 0 0 2.5px var(--bg)}
 .who .mark circle:last-child{transform-origin:32px 35px;animation:lamp 1s var(--spring) .3s both}
 @keyframes lamp{from{transform:scale(0)}}
 h1{margin:0;color:var(--ink);font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
@@ -95,8 +97,9 @@ h1{margin:0;color:var(--ink);font-size:21px;font-weight:600;line-height:1.2;lett
 @media (prefers-color-scheme:dark){.who .mark rect{stroke:#2c2c30;stroke-width:2}.stage,.board{box-shadow:inset 0 0 0 1px #232326}}
 @media (max-width:360px){.ticker{font-size:11px}}
 section{margin-top:56px}
-@media (max-width:480px){section,.stage{margin-top:44px}.proj{grid-template-columns:34px 1fr 16px;gap:12px}.proj .yr{display:none}}
+@media (max-width:480px){section,.stage{margin-top:44px}.proj{gap:12px}}
 h2{margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.01em}
+h2 .h2n{font-weight:400;opacity:.8}
 .list{border:1px solid var(--line);background:var(--surface);border-radius:12px}
 .list>li:first-child>a{border-radius:11px 11px 0 0}.list>li:last-child>a{border-radius:0 0 11px 11px}.list>li:only-child>a{border-radius:11px}
 .proj.pop{z-index:2}
@@ -113,14 +116,14 @@ h2{margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:500;letter-spac
 @media (max-width:340px){.link{grid-template-columns:20px 1fr 16px}}
 
 /* projects */
-.proj{position:relative;display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:start;padding:16px;text-decoration:none;transition:background .2s}
+.proj{position:relative;display:grid;grid-template-columns:34px 1fr 16px;gap:14px;align-items:start;padding:16px;text-decoration:none;transition:background .2s}
 @media (hover:hover){.proj:hover{background:var(--sunk)}}
 .proj b{color:var(--ink);font-weight:500;font-size:15px}
 .proj .pill{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;line-height:20px;vertical-align:1px;white-space:nowrap}
 .proj p{margin:2px 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.6}
 .proj .yr{color:var(--muted);font:13px/26px var(--mono)}
-.proj>.arr{display:none;margin-top:6px}
-@media (max-width:480px){.proj>.arr{display:block}}
+.proj>.arr{margin-top:6px}
+@media (hover:hover){.proj:hover>.arr{transform:translate(2px,-2px);color:var(--ink)}}
 .proj b{line-height:26px}
 .slot{margin-top:-4px}
 .slot{position:relative;width:34px;height:34px}
@@ -148,6 +151,19 @@ h2{margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:500;letter-spac
 .swmark rect{fill:var(--st-bg)}.swmark .j1{fill:var(--lamp)}.swmark .j2{fill:none;stroke:var(--st-ink);stroke-width:2}
 .swmark path{fill:none;stroke:var(--lamp);stroke-width:2.4;stroke-linecap:round}
 .evmark{width:34px;height:34px;border-radius:9px}.evmark rect{fill:var(--st-bg)}
+.proj .pill.new{border-color:transparent;background:var(--lamp);color:#1a1205;font-weight:500}
+.proj .dom{display:block;margin-top:6px;color:var(--muted);font:12.5px/1.4 var(--mono);overflow-wrap:anywhere}
+.brickmark{width:34px;height:34px;border-radius:9px}.brickmark>rect:first-child{fill:var(--st-bg)}.brickmark .ph{fill:none;stroke:#5a5a60;stroke-width:1.4}.brickmark .k{fill:#3c3c40;transition:fill .25s}.brickmark .k1{fill:var(--lamp)}.proj:hover .brickmark .k{fill:var(--lamp)}.proj:hover .brickmark .k3,.proj:hover .brickmark .k5{fill:#3c3c40}
+.carmark{width:34px;height:34px;border-radius:9px}.carmark>rect{fill:var(--st-bg)}.carmark .br{fill:none;stroke:var(--lamp);stroke-width:1.8;stroke-linecap:round;transition:transform .35s var(--spring);transform-origin:16px 16px}.carmark .car{fill:#5a5a60}.carmark .w{fill:var(--st-ink)}.proj.pop .carmark .br{transform:scale(.86)}
+.carboard .road{stroke:var(--st-line);stroke-width:1.5}.carboard .body{fill:var(--st-jack)}.carboard .wh{fill:var(--st-bg);stroke:#5a5a60;stroke-width:2}
+.carboard .lock{fill:none;stroke:var(--lamp);stroke-width:2;stroke-linecap:round;opacity:0}
+.carboard .sweep{stroke:var(--lamp);stroke-width:1.5;opacity:0}
+.proj.pop .carboard .lock{animation:lock 3s infinite}.proj.pop .carboard .sweep{animation:sweep 3s infinite}.proj.pop .carboard .body{animation:hit 3s infinite}
+@keyframes lock{0%,10%{opacity:0;transform:scale(1.15)}25%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes sweep{0%,25%{opacity:0;transform:none}30%{opacity:.8}60%{opacity:.8;transform:translateX(134px)}65%,100%{opacity:0;transform:translateX(134px)}}
+@keyframes hit{0%,55%{fill:var(--st-jack)}65%,90%{fill:#6b5428}100%{fill:var(--st-jack)}}
+.carboard .lock{transform-origin:126px 43px;transform-box:view-box}
+@media (prefers-reduced-motion:reduce){.proj.pop .carboard .lock{animation:none;opacity:1}.proj.pop .carboard .sweep{animation:none}}
 .evmark .bolt{fill:none;stroke:var(--lamp);stroke-width:1.8;stroke-linejoin:round;transform-origin:16px 16px;transition:fill .35s,transform .45s var(--spring)}
 .proj.pop .evmark .bolt{fill:var(--lamp);transform:scale(1.12) rotate(-6deg)}
 .demo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
@@ -190,11 +206,11 @@ h2{margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:500;letter-spac
 <main class="col">
   <header class="intro">
     <div class="who in" style="--i:0">
-      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#111112"/><path d="M17 46V18l15 17 15-17v28" fill="none" stroke="#f4f4f5" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="46" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="47" cy="46" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="17" cy="18" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="47" cy="18" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="32" cy="35" r="6.2" fill="#ffb547"/></svg>
+      <span class="face"><picture><source type="image/webp" srcset="/img/mridul-240.webp 1x, /img/mridul-480.webp 2x"><img src="/img/mridul-240.jpg" srcset="/img/mridul-240.jpg 1x, /img/mridul-480.jpg 2x" width="64" height="64" alt="Mridul Sharma"></picture><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#111112"/><path d="M17 46V18l15 17 15-17v28" fill="none" stroke="#f4f4f5" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="46" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="47" cy="46" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="17" cy="18" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="47" cy="18" r="5" fill="#111112" stroke="#f4f4f5" stroke-width="3.4"/><circle cx="32" cy="35" r="6.2" fill="#ffb547"/></svg></span>
 
-      <div><h1>Mridul Sharma</h1><p class="sub"><span>Software engineer</span><span class="sep"> · </span><span>Founder of Gusset</span></p></div>
+      <div><h1>Mridul Sharma</h1><p class="sub"><span>@mridulmerges</span><span class="sep"> · </span><span>Founder of Gusset</span></p></div>
     </div>
-    <p class="in" style="--i:1"><strong>Tech, explained simply.</strong> I build software that helps people, then explain how it works. Passionate about teaching, learning, and using AI to work smarter.</p>
+    <p class="in" style="--i:1"><strong>Tech, explained simply.</strong> I find real problems and solve them with whatever software does the job, then explain how it works in plain English. Learning in public, one build at a time.</p>
   </header>
 
 
@@ -247,52 +263,69 @@ h2{margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:500;letter-spac
     <ul class="list in" style="--i:4">
       <li><a class="proj" href="/go/gusset" data-slug="gusset">
         <span class="slot gusslot" aria-hidden="true"><svg viewBox="0 0 120 120" class="gus" width="100" height="100" aria-hidden="true"><defs><linearGradient id="gusG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5c"/><stop offset=".55" stop-color="#ff7a3d"/><stop offset="1" stop-color="#d9480f"/></linearGradient><linearGradient id="gusH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d9de"/></linearGradient><radialGradient id="gusR" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse cx="62" cy="113" rx="44" ry="4" fill="#000" opacity=".25"/><g class="gus-body"><rect x="28" y="104" width="14" height="7" rx="3.5" fill="#b8430f"/><rect x="78" y="104" width="14" height="7" rx="3.5" fill="#b8430f"/><g class="gus-arm"><path d="M72 70 Q88 66 96 50" fill="none" stroke="#b8430f" stroke-width="4" stroke-linecap="round"/><circle cx="97" cy="47" r="5" fill="#b8430f"/></g><path d="M14 50 Q14 44 20 44 L45 44 Q49.5 44 53 47 L104 92 Q112 100 102 104 L22 104 Q14 104 14 96 Z" fill="url(#gusG)"/><path d="M14 50 Q14 44 20 44 L45 44 Q49.5 44 53 47 L104 92 Q112 100 102 104 L22 104 Q14 104 14 96 Z" fill="url(#gusR)"/><path d="M20 52 L20 98 L94 98" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(1.48 -6.86) scale(0.92) rotate(-9 31 58)"><g class="gus-hat"><path d="M5 54 C3 -4 57 -4 55 54 Z" fill="url(#gusH)" stroke="#1d1d1f" stroke-opacity=".35" stroke-width="1.5"/><path d="M26 12 Q30 11 34 12 L34 52 L26 52 Z" fill="#000" opacity=".07"/><rect x="1" y="51" width="60" height="7" rx="3.5" fill="#f2f2f4" stroke="#1d1d1f" stroke-opacity=".35" stroke-width="1.5"/></g></g><g class="gus-eyes"><circle cx="30" cy="66" r="7.5" fill="#1d1d1f"/><circle cx="48" cy="66" r="7.5" fill="#1d1d1f"/><circle cx="30" cy="66" r="6" fill="#fff"/><circle cx="48" cy="66" r="6" fill="#fff"/><g class="gus-pupils"><circle cx="30" cy="66" r="3.6" fill="#1d1d1f"/><circle cx="48" cy="66" r="3.6" fill="#1d1d1f"/><circle cx="31.3" cy="64.6" r="1.2" fill="#fff"/><circle cx="49.3" cy="64.6" r="1.2" fill="#fff"/></g></g><path class="gus-smile" d="M31 81 Q39 87 47 81" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="94" r="3.2" fill="#1d1d1f" opacity=".5"/><circle cx="82" cy="94" r="3.2" fill="#1d1d1f" opacity=".5"/></g></svg></span>
-        <span><b>Gusset</b><span class="pill">Founder</span><p>Log one sentence a day and your engineering work-experience record builds itself, with an AI assistant along the way.</p><span class="bubble" aria-hidden="true">What did you work on today?</span></span><span class="yr">2026</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><b>Gusset</b><span class="pill">Founder</span><p>Log one sentence a day and your engineering work-experience record builds itself, with an AI assistant along the way.</p><span class="dom">gussetlog.ca</span><span class="bubble" aria-hidden="true">What did you work on today?</span></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a></li>
-      <li><a class="proj" href="/go/switchboard" data-slug="switchboard">
-        <span class="slot" aria-hidden="true"><svg class="swmark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><circle class="j1" cx="9" cy="9" r="3"/><circle class="j2" cx="23" cy="23" r="3"/><path d="M9 9 C9 18 23 14 23 23"/></svg></span>
-        <span><b>Switchboard</b><span class="pill">Side project</span><p>Routes each step of an AI task to the right model, and escalates when a cheaper one isn't enough.</p><span class="demo" aria-hidden="true"><span><span class="board">
-          <svg viewBox="0 0 268 76"><path class="ln" d="M14 38 C 100 38, 130 12, 200 12"/><path class="ln" d="M14 38 H 200"/><path class="ln" d="M14 38 C 100 38, 130 64, 200 64"/>
-          <circle class="src" cx="14" cy="38" r="5"/><circle class="dst" cx="200" cy="12" r="5"/><circle class="dst" cx="200" cy="38" r="5"/><circle class="dst" cx="200" cy="64" r="5"/>
-          <text class="lb" x="212" y="16">Haiku</text><text class="lb" x="212" y="42">Sonnet</text><text class="lb" x="212" y="68">Opus</text><circle class="pk" cx="14" cy="38" r="0"/></svg>
-          <span class="cap"><span>1 · Read the ticket</span><b>→ Haiku</b></span>
-        </span></span></span></span><span class="yr">2026</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="p-h">
+    <h2 id="p-h" class="in" style="--i:5">Side projects <span class="h2n">· newest first, all live, all open source</span></h2>
+    <ul class="list in" style="--i:5">
       <li><a class="proj" href="/go/carscan" data-slug="carscan">
-        <span></span>
-        <span><b>Car Scan</b><span class="pill">Side project</span><p>Point your phone at a car like you're in GTA: it outlines the car, guesses what it is and estimates what it's worth. All on your phone.</p></span><span class="yr">2026</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="slot" aria-hidden="true"><svg class="carmark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><path class="br" d="M7 11V7h4M21 7h4v4M25 21v4h-4M11 25H7v-4"/><path class="car" d="M10 19.5h12v-2.6l-2-3.4h-7.6l-2.4 3.4Z"/><circle class="w" cx="13" cy="20" r="1.4"/><circle class="w" cx="19" cy="20" r="1.4"/></svg></span>
+        <span><b>Car Scan</b><span class="pill new">New</span><p>Point your phone at a car like you're in GTA: it outlines the car, guesses what it is and estimates what it's worth. All on your phone.</p><span class="dom">carscan.mridulmerges.ca</span><span class="demo" aria-hidden="true"><span><span class="board carboard">
+          <svg viewBox="0 0 268 76"><path class="road" d="M8 66H260"/>
+          <path class="body" d="M70 58h112c4 0 6-2 6-6v-6c0-3-2-5-5-6l-18-4-14-12c-2-2-5-3-8-3h-34c-3 0-6 1-8 3l-13 12-14 3c-4 1-6 4-6 7v6c0 4 2 6 2 6Z"/>
+          <circle class="wh" cx="95" cy="58" r="8"/><circle class="wh" cx="160" cy="58" r="8"/>
+          <path class="lock" d="M58 28v-12h12M182 16h12v12M194 58v12h-12M70 70H58V58"/>
+          <path class="sweep" d="M60 16V70"/></svg>
+          <span class="cap"><span>detect → outline → match</span><b>make · model · price</b></span>
+        </span></span></span></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a></li>
+      <li><a class="proj" href="/go/guestlist" data-slug="guestlist">
+        <span class="slot" aria-hidden="true"><svg class="brickmark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><rect class="ph" x="10" y="6" width="12" height="20" rx="3"/><rect class="k k1" x="12.5" y="9.5" width="3" height="3" rx=".8"/><rect class="k k2" x="16.5" y="9.5" width="3" height="3" rx=".8"/><rect class="k k3" x="12.5" y="14" width="7" height="3" rx=".8"/><rect class="k k4" x="12.5" y="18.5" width="3" height="3" rx=".8"/><rect class="k k5" x="16.5" y="18.5" width="3" height="3" rx=".8"/></svg></span>
+        <span><b>Cracked Cool Math Games</b><span class="pill new">New</span><p>My school blocked Cool Math Games, so we found the cracked one. A short interactive story on why blocking leaks, and what works instead.</p><span class="dom">mridulmerges.ca/guestlist</span></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a></li>
       <li><a class="proj" href="/go/scan" data-slug="scan">
         <span class="slot" aria-hidden="true"><svg class="scanmark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><rect class="c c1" x="7" y="17" width="5.5" height="5.5" rx="1"/><rect class="c c2" x="13.25" y="17" width="5.5" height="5.5" rx="1"/><rect class="c c3" x="13.25" y="10.75" width="5.5" height="5.5" rx="1"/><rect class="c c4" x="19.5" y="17" width="5.5" height="5.5" rx="1"/></svg></span>
-        <span><b>Vision Scan</b><span class="pill">Side project</span><p>How a Tesla sees with only cameras, rebuilt on a phone. Walk around a room and watch AI fill it with 3D blocks. More phones, more cameras.</p><span class="demo" aria-hidden="true"><span><span class="board scanboard">
+        <span><b>Vision Scan</b><p>How a Tesla sees with only cameras, rebuilt on a phone. Walk around a room and watch AI fill it with 3D blocks. More phones, more cameras.</p><span class="dom">scan.mridulmerges.ca</span><span class="demo" aria-hidden="true"><span><span class="board scanboard">
           <svg viewBox="0 0 268 76"><g transform="translate(14 4)"><rect class="blk" x="0" y="52" width="11" height="11" rx="2" style="animation-delay:0.00s"/><rect class="blk" x="13" y="52" width="11" height="11" rx="2" style="animation-delay:0.16s"/><rect class="blk" x="26" y="52" width="11" height="11" rx="2" style="animation-delay:0.32s"/><rect class="blk" x="39" y="52" width="11" height="11" rx="2" style="animation-delay:0.48s"/><rect class="blk" x="52" y="52" width="11" height="11" rx="2" style="animation-delay:0.64s"/><rect class="blk" x="65" y="52" width="11" height="11" rx="2" style="animation-delay:0.80s"/><rect class="blk" x="78" y="52" width="11" height="11" rx="2" style="animation-delay:0.96s"/><rect class="blk" x="91" y="52" width="11" height="11" rx="2" style="animation-delay:1.12s"/><rect class="blk" x="104" y="52" width="11" height="11" rx="2" style="animation-delay:1.28s"/><rect class="blk" x="117" y="52" width="11" height="11" rx="2" style="animation-delay:1.44s"/><rect class="blk" x="0" y="39" width="11" height="11" rx="2" style="animation-delay:0.00s"/><rect class="blk" x="0" y="26" width="11" height="11" rx="2" style="animation-delay:0.00s"/><rect class="blk" x="0" y="13" width="11" height="11" rx="2" style="animation-delay:0.00s"/><rect class="blk" x="117" y="39" width="11" height="11" rx="2" style="animation-delay:1.44s"/><rect class="blk" x="117" y="26" width="11" height="11" rx="2" style="animation-delay:1.44s"/><rect class="blk" x="39" y="39" width="11" height="11" rx="2" style="animation-delay:0.48s"/><rect class="blk" x="52" y="39" width="11" height="11" rx="2" style="animation-delay:0.64s"/><rect class="blk" x="52" y="26" width="11" height="11" rx="2" style="animation-delay:0.64s"/><rect class="blk" x="78" y="39" width="11" height="11" rx="2" style="animation-delay:0.96s"/><rect class="blk" x="91" y="39" width="11" height="11" rx="2" style="animation-delay:1.12s"/></g>
           <g class="cam"><path class="fov" d="M0 0 L-26 -40 L26 -40Z"/><circle r="4.5"/><animateTransform attributeName="transform" type="translate" values="40 70;120 70;40 70" dur="3.2s" repeatCount="indefinite"/></g>
           <g class="pip"><rect x="178" y="10" width="34" height="44" rx="5" class="pc"/><rect x="216" y="10" width="34" height="44" rx="5" class="pd"/></g></svg>
           <span class="cap"><span>camera → AI depth → 10 cm blocks</span><b>filled</b></span>
-        </span></span></span></span><span class="yr">2026</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span></span></span></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a></li>
       <li><a class="proj" href="/go/fly" data-slug="fly">
         <span class="slot" aria-hidden="true"><svg class="flymark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><path class="ax" d="M9 21 16 12 23 20M16 12v-3"/><circle class="n1" cx="9" cy="21" r="2.6"/><circle class="n2" cx="16" cy="12" r="2.6"/><circle class="n3" cx="23" cy="20" r="2.6"/><circle class="n4" cx="16" cy="8" r="1.8"/></svg></span>
-        <span><b>Fly Brain NPC</b><span class="pill">Side project</span><p>A game character running on 867 neurons from a real fruit fly brain. Race it against a scripted NPC, or evolve a swarm.</p><span class="demo" aria-hidden="true"><span><span class="board flyboard">
+        <span><b>Fly Brain NPC</b><p>A game character running on 867 neurons from a real fruit fly brain. Race it against a scripted NPC, or evolve a swarm.</p><span class="dom">fly.mridulmerges.ca</span><span class="demo" aria-hidden="true"><span><span class="board flyboard">
           <svg viewBox="0 0 268 76"><circle class="glow" cx="196" cy="36" r="22"/><circle class="sugar" cx="196" cy="36" r="6"/>
           <path class="trail" id="flytrail" d="M14 62 C 50 66, 58 18, 100 26 S 150 52, 186 38"/>
           <g class="fly"><ellipse cx="0" cy="0" rx="5.5" ry="3.4"/><circle cx="5" cy="0" r="2.2"/><animateMotion dur="3.4s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"><mpath href="#flytrail"/></animateMotion></g>
           <g class="nr"><circle cx="232" cy="24" r="3" style="animation-delay:0.00s"/><circle cx="244" cy="24" r="3" style="animation-delay:0.37s"/><circle cx="256" cy="24" r="3" style="animation-delay:0.74s"/><circle cx="232" cy="36" r="3" style="animation-delay:1.11s"/><circle cx="244" cy="36" r="3" style="animation-delay:0.08s"/><circle cx="256" cy="36" r="3" style="animation-delay:0.45s"/><circle cx="232" cy="48" r="3" style="animation-delay:0.82s"/><circle cx="244" cy="48" r="3" style="animation-delay:1.19s"/><circle cx="256" cy="48" r="3" style="animation-delay:0.16s"/></g></svg>
           <span class="cap"><span>sugar → 867 neurons → MN9</span><b>eats</b></span>
-        </span></span></span></span><span class="yr">2026</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span></span></span></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a></li>
+      <li><a class="proj" href="/go/switchboard" data-slug="switchboard">
+        <span class="slot" aria-hidden="true"><svg class="swmark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><circle class="j1" cx="9" cy="9" r="3"/><circle class="j2" cx="23" cy="23" r="3"/><path d="M9 9 C9 18 23 14 23 23"/></svg></span>
+        <span><b>Switchboard</b><p>Routes each step of an AI task to the right model, and escalates when a cheaper one isn't enough.</p><span class="dom">switchboard.mridulmerges.ca</span><span class="demo" aria-hidden="true"><span><span class="board">
+          <svg viewBox="0 0 268 76"><path class="ln" d="M14 38 C 100 38, 130 12, 200 12"/><path class="ln" d="M14 38 H 200"/><path class="ln" d="M14 38 C 100 38, 130 64, 200 64"/>
+          <circle class="src" cx="14" cy="38" r="5"/><circle class="dst" cx="200" cy="12" r="5"/><circle class="dst" cx="200" cy="38" r="5"/><circle class="dst" cx="200" cy="64" r="5"/>
+          <text class="lb" x="212" y="16">Haiku</text><text class="lb" x="212" y="42">Sonnet</text><text class="lb" x="212" y="68">Opus</text><circle class="pk" cx="14" cy="38" r="0"/></svg>
+          <span class="cap"><span>1 · Read the ticket</span><b>→ Haiku</b></span>
+        </span></span></span></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a></li>
       <li><a class="proj" href="/go/evantage" data-slug="evantage">
         <span class="slot" aria-hidden="true"><svg class="evmark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><path class="bolt" d="M17.6 6 10 17h5.4l-1 9L22 15h-5.6l1.2-9Z"/></svg></span>
-        <span><b>EVantage</b><span class="pill">Capstone</span><p>EV charging that prices itself by the grid: cheaper when it's clean and quiet, pricier at the peak. My capstone, presented at UNB.</p></span><span class="yr">2025</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><b>EVantage</b><span class="pill">Capstone · 2025</span><p>EV charging that prices itself by the grid: cheaper when it's clean and quiet, pricier at the peak. My capstone, presented at UNB.</p><span class="dom">mridulmerges.ca/evantage</span></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a></li>
     </ul>
   </section>
 
-  <section class="about in" style="--i:5" aria-labelledby="a-h">
+  <section class="about in" style="--i:6" aria-labelledby="a-h">
     <h2 id="a-h">About</h2>
-    <p>I'm a problem solver at heart. I work with people, architect software, and use AI-assisted development to turn messy problems into clean, scalable systems, whether that's for one team or a whole company.</p>
-    <p>I also break down the tech you use every day: the architecture underneath, a few lines of pseudocode anyone can follow, and the trade-offs engineers make. Teaching is how I learn. It's not what you know, it's what you don't.</p>
-    <p>Right now I'm growing <a href="/go/gusset" data-slug="gusset">Gusset</a>, making new episodes, and shipping side projects along the way.</p>
+    <p>I start with the problem, not the tool. By day I'm a software engineer in New Brunswick, working with people to turn messy problems into software that holds up. On the side I run <a href="/go/gusset" data-slug="gusset">Gusset</a>, a work log for engineers in training.</p>
+    <p>On <a href="/go/tiktok" data-slug="tiktok">Bits &amp; Bytes</a> I explain the tech you use every day, like what really happens when you request a ride, send a message or load into an open world. The architecture underneath, a few lines of pseudocode anyone can follow, and the trade-offs engineers make.</p>
+    <p>When a question won't leave me alone, I build a small version, put it online above, and explain how it works. Teaching is how I learn. It's not what you know, it's what you don't.</p>
   </section>
 
   <footer class="foot">
