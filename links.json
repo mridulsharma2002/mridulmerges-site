@@ -54,6 +54,14 @@
   "signoff": "Plant a seed today, grow a better tomorrow.",
   "projects": [
     {
+      "slug": "cut",
+      "label": "Fresh Cut",
+      "url": "https://cut.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
+      "desc": "Scan your face, become a 3D model, and try haircuts before the chair. Describe the cut like you'd tell your barber. Nothing leaves your phone.",
+      "domain": "cut.mridulmerges.ca",
+      "added": "2026-12-12"
+    },
+    {
       "slug": "carscan",
       "label": "Car Scan",
       "url": "https://carscan.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
