@@ -54,6 +54,14 @@
   "signoff": "Plant a seed today, grow a better tomorrow.",
   "projects": [
     {
+      "slug": "number",
+      "label": "I Am This Number",
+      "url": "https://number.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
+      "desc": "Your face becomes 921,600 numbers, then 128, then one. Then lock it with RSA and with post-quantum ML-KEM. Runs in your browser, nothing uploaded.",
+      "domain": "number.mridulmerges.ca",
+      "added": "2026-12-14"
+    },
+    {
       "slug": "cut",
       "label": "Fresh Cut",
       "url": "https://cut.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
