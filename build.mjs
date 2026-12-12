@@ -20,6 +20,8 @@ const mark = {
 };
 mark.fly = `<span class="slot" aria-hidden="true"><svg class="flymark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><path class="ax" d="M9 21 16 12 23 20M16 12v-3"/><circle class="n1" cx="9" cy="21" r="2.6"/><circle class="n2" cx="16" cy="12" r="2.6"/><circle class="n3" cx="23" cy="20" r="2.6"/><circle class="n4" cx="16" cy="8" r="1.8"/></svg></span>`;
 mark.scan = `<span class="slot" aria-hidden="true"><svg class="scanmark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><rect class="c c1" x="7" y="17" width="5.5" height="5.5" rx="1"/><rect class="c c2" x="13.25" y="17" width="5.5" height="5.5" rx="1"/><rect class="c c3" x="13.25" y="10.75" width="5.5" height="5.5" rx="1"/><rect class="c c4" x="19.5" y="17" width="5.5" height="5.5" rx="1"/></svg></span>`;
+mark.guestlist = `<span class="slot" aria-hidden="true"><svg class="brickmark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><rect class="ph" x="10" y="6" width="12" height="20" rx="3"/><rect class="k k1" x="12.5" y="9.5" width="3" height="3" rx=".8"/><rect class="k k2" x="16.5" y="9.5" width="3" height="3" rx=".8"/><rect class="k k3" x="12.5" y="14" width="7" height="3" rx=".8"/><rect class="k k4" x="12.5" y="18.5" width="3" height="3" rx=".8"/><rect class="k k5" x="16.5" y="18.5" width="3" height="3" rx=".8"/></svg></span>`;
+mark.carscan = `<span class="slot" aria-hidden="true"><svg class="carmark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><path class="br" d="M7 11V7h4M21 7h4v4M25 21v4h-4M11 25H7v-4"/><path class="car" d="M10 19.5h12v-2.6l-2-3.4h-7.6l-2.4 3.4Z"/><circle class="w" cx="13" cy="20" r="1.4"/><circle class="w" cx="19" cy="20" r="1.4"/></svg></span>`;
 mark.evantage = `<span class="slot" aria-hidden="true"><svg class="evmark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><path class="bolt" d="M17.6 6 10 17h5.4l-1 9L22 15h-5.6l1.2-9Z"/></svg></span>`;
 const board = `<span class="demo" aria-hidden="true"><span><span class="board">
           <svg viewBox="0 0 268 76"><path class="ln" d="M14 38 C 100 38, 130 12, 200 12"/><path class="ln" d="M14 38 H 200"/><path class="ln" d="M14 38 C 100 38, 130 64, 200 64"/>
@@ -42,12 +44,25 @@ const scanDemo = `<span class="demo" aria-hidden="true"><span><span class="board
           <g class="pip"><rect x="178" y="10" width="34" height="44" rx="5" class="pc"/><rect x="216" y="10" width="34" height="44" rx="5" class="pd"/></g></svg>
           <span class="cap"><span>camera → AI depth → 10 cm blocks</span><b>filled</b></span>
         </span></span></span>`;
-const projects = site.building.map((p) => `
+// Car Scan: brackets lock onto a car, then the guess and price land.
+const carDemo = `<span class="demo" aria-hidden="true"><span><span class="board carboard">
+          <svg viewBox="0 0 268 76"><path class="road" d="M8 66H260"/>
+          <path class="body" d="M70 58h112c4 0 6-2 6-6v-6c0-3-2-5-5-6l-18-4-14-12c-2-2-5-3-8-3h-34c-3 0-6 1-8 3l-13 12-14 3c-4 1-6 4-6 7v6c0 4 2 6 2 6Z"/>
+          <circle class="wh" cx="95" cy="58" r="8"/><circle class="wh" cx="160" cy="58" r="8"/>
+          <path class="lock" d="M58 28v-12h12M182 16h12v12M194 58v12h-12M70 70H58V58"/>
+          <path class="sweep" d="M60 16V70"/></svg>
+          <span class="cap"><span>detect → outline → match</span><b>make · model · price</b></span>
+        </span></span></span>`;
+const NEW_DAYS = 10, now = Date.now();
+const isNew = (p) => p.added && (now - Date.parse(p.added)) / 864e5 <= NEW_DAYS;
+const demos = { switchboard: board, fly: flyDemo, scan: scanDemo, carscan: carDemo };
+const row = (p) => `
       <li><a class="proj" href="/go/${p.slug}" data-slug="${p.slug}">
         ${mark[p.slug] || "<span></span>"}
-        <span><b>${esc(p.label)}</b><span class="pill">${esc(p.tag)}</span><p>${esc(p.desc)}</p>${p.slug === "gusset" ? `<span class="bubble" aria-hidden="true">What did you work on today?</span>` : ""}${p.slug === "switchboard" ? board : ""}${p.slug === "fly" ? flyDemo : ""}${p.slug === "scan" ? scanDemo : ""}</span><span class="yr">${esc(p.year)}</span>${arrow}
-      </a></li>`).join("");
-
+        <span><b>${esc(p.label)}</b>${isNew(p) ? `<span class="pill new">New</span>` : ""}${p.tag ? `<span class="pill">${esc(p.tag)}</span>` : ""}<p>${esc(p.desc)}</p>${p.domain ? `<span class="dom">${esc(p.domain)}</span>` : ""}${p.slug === "gusset" ? `<span class="bubble" aria-hidden="true">What did you work on today?</span>` : ""}${demos[p.slug] || ""}</span>${arrow}
+      </a></li>`;
+const building = site.building.map(row).join("");
+const projects = site.projects.map(row).join("");
 const html = readFileSync("template.html", "utf8")
   .replaceAll("{{url}}", site.url)
   .replaceAll("{{tagline}}", esc(site.tagline))
@@ -55,12 +70,13 @@ const html = readFileSync("template.html", "utf8")
   .replaceAll("{{signoff}}", esc(site.signoff))
   .replaceAll("{{year}}", String(new Date().getFullYear()))
   .replace("{{social}}", social)
+  .replace("{{building}}", building)
   .replace("{{projects}}", projects);
 if (/\{\{\w+\}\}/.test(html)) throw new Error("unfilled placeholder: " + html.match(/\{\{\w+\}\}/)[0]);
 writeFileSync("public/index.html", html);
 writeFileSync("public/evantage.html", readFileSync("evantage.html", "utf8").replaceAll("{{url}}", site.url).replaceAll("{{year}}", String(new Date().getFullYear())));
 
-const map = Object.fromEntries([...site.social, ...site.building].filter((l) => l.slug && l.url).map((l) => [l.slug, l.url]));
+const map = Object.fromEntries([...site.social, ...site.building, ...site.projects].filter((l) => l.slug && l.url).map((l) => [l.slug, l.url]));
 mkdirSync("functions", { recursive: true });
 writeFileSync("functions/_links.js", `// Generated by build.mjs from links.json. Do not edit by hand.\nexport const LINKS = ${JSON.stringify(map, null, 2)};\n`);
 console.log("built", Object.keys(map).join(", "), (html.length / 1024).toFixed(1) + "KB");
