@@ -150,6 +150,7 @@ h2 .h2n{font-weight:400;opacity:.8}
 .swmark{width:34px;height:34px;border-radius:9px}
 .swmark rect{fill:var(--st-bg)}.swmark .j1{fill:var(--lamp)}.swmark .j2{fill:none;stroke:var(--st-ink);stroke-width:2}
 .swmark path{fill:none;stroke:var(--lamp);stroke-width:2.4;stroke-linecap:round}
+.rangemark{width:34px;height:34px;border-radius:9px}.rangemark rect{fill:var(--st-bg)}.rangemark .arc{fill:none;stroke:#3c3c40;stroke-width:2.2;stroke-linecap:round}.rangemark .needle{stroke:var(--lamp);stroke-width:2;stroke-linecap:round;transform-origin:16px 21px;transition:transform .45s var(--spring)}.rangemark circle{fill:var(--lamp)}.proj:hover .rangemark .needle,.proj.pop .rangemark .needle{transform:rotate(-80deg)}
 .evmark{width:34px;height:34px;border-radius:9px}.evmark rect{fill:var(--st-bg)}
 .proj .pill.new{border-color:transparent;background:var(--lamp);color:#1a1205;font-weight:500}
 .proj .dom{display:block;margin-top:6px;color:var(--muted);font:12.5px/1.4 var(--mono);overflow-wrap:anywhere}
@@ -274,6 +275,10 @@ h2 .h2n{font-weight:400;opacity:.8}
       <li><a class="proj" href="/go/cut" data-slug="cut">
         <span></span>
         <span><b>Fresh Cut</b><span class="pill new">New</span><p>Scan your face, become a 3D model, and try haircuts before the chair. Describe the cut like you'd tell your barber. Nothing leaves your phone.</p><span class="dom">cut.mridulmerges.ca</span></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a></li>
+      <li><a class="proj" href="/go/range" data-slug="range">
+        <span class="slot" aria-hidden="true"><svg class="rangemark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><path class="arc" d="M8 21a8 8 0 0 1 16 0"/><path class="needle" d="M16 21 21 15"/><circle cx="16" cy="21" r="1.8"/></svg></span>
+        <span><b>Range Check</b><span class="pill">Side project</span><p>Your EV's range number doesn't know it's winter. A small model trained on 69 real drives estimates the range for your actual trip: cold, speed, hills.</p></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a></li>
       <li><a class="proj" href="/go/carscan" data-slug="carscan">
         <span class="slot" aria-hidden="true"><svg class="carmark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><path class="br" d="M7 11V7h4M21 7h4v4M25 21v4h-4M11 25H7v-4"/><path class="car" d="M10 19.5h12v-2.6l-2-3.4h-7.6l-2.4 3.4Z"/><circle class="w" cx="13" cy="20" r="1.4"/><circle class="w" cx="19" cy="20" r="1.4"/></svg></span>

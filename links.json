@@ -62,6 +62,14 @@
       "added": "2026-12-12"
     },
     {
+      "slug": "range",
+      "label": "Range Check",
+      "url": "https://range.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
+      "desc": "Your EV's range number doesn't know it's winter. A small model trained on 69 real drives estimates the range for your actual trip: cold, speed, hills.",
+      "tag": "Side project",
+      "year": "2026"
+    },
+    {
       "slug": "carscan",
       "label": "Car Scan",
       "url": "https://carscan.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
