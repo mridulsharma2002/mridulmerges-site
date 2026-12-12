@@ -7,6 +7,7 @@ export const LINKS = {
   "github": "https://github.com/mridulsharma2002",
   "gusset": "https://gussetlog.ca/?utm_source=mridulmerges&utm_medium=site",
   "cut": "https://cut.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
+  "range": "https://range.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
   "carscan": "https://carscan.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
   "guestlist": "https://mridulmerges.ca/guestlist/?utm_source=mridulmerges&utm_medium=site",
   "scan": "https://scan.mridulmerges.ca/?utm_source=mridulmerges&utm_medium=site",
